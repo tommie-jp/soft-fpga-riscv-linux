@@ -1,0 +1,3 @@
+# web/la/*.js の出どころ: https://github.com/tommie-jp/soft-fpga の js/ のこの版 (2026-11-27)
+# scripts/sync-la.sh が書く。手で書き換えない
+07746c7b2c21021ca65570303f05c0987b1dd4cf

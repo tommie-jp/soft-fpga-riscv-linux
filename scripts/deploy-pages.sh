@@ -7,6 +7,7 @@
 # 手本は soft-FPGA の scripts/doDeployPages.sh。作業の木は scratch (既定は /tmp/soft-fpga-riscv-linux-gh-pages)。
 # 置くのは make web の出力 (目次・コアごとの Wasm・state.gz・ページ・ライセンス) だけ。
 # CORES (既定は mmrisc2) のコアごとに make CORE=<コア> web を回し、dist/<コア>/ を揃える。
+# 配る前に scripts/sync-la.sh --check で web/la/ の写しを確かめる。
 # Pages の設定 (Settings → Pages で gh-pages の / を選ぶ) は初回に手でする。
 set -euo pipefail
 
@@ -17,6 +18,9 @@ WORK="${WORK:-/tmp/soft-fpga-riscv-linux-gh-pages}"
 CORES="${CORES:-mmrisc2}"
 BRANCH=gh-pages
 DIST="$HERE/dist"
+
+# web/la/ が web/la/SOURCE.txt の版の soft-FPGA と同じかを確かめる (違えば止める。main が先なら知らせる)
+"$HERE/scripts/sync-la.sh" --check
 
 rm -rf "$DIST"
 for core in $CORES; do

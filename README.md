@@ -56,6 +56,7 @@ web/                     shared: index (index.html), core page (core/), worker, 
 rootfs/rv64-busybox/     BusyBox tree shared by RV64 cores
 cores/<core>/            per core: top .sv, core.mk, load.cpp, upstream (submodule)
 scripts/deploy-pages.sh  puts dist/ on gh-pages
+scripts/sync-la.sh       re-copies web/la/ from js/ of soft-FPGA
 ```
 
 Build outputs are `build/<core>/`, `state/` and `dist/`, kept out of git.
@@ -84,6 +85,8 @@ Files of this repository are Apache-2.0 ([LICENSE](LICENSE)). Exceptions and ori
 - `tb_mmrisc2.sv` and `LITEX_PERIPH_RX.sv` are derived from files of mmRISC-2; the changes are listed
   at the top of each
 - `web/la/` and part of `sim/wasm/` are copied from [soft-FPGA](https://github.com/tommie-jp/soft-fpga)
-  (MIT, [LICENSES/MIT-soft-fpga.txt](LICENSES/MIT-soft-fpga.txt))
+  (MIT, [LICENSES/MIT-soft-fpga.txt](LICENSES/MIT-soft-fpga.txt)). The version of `web/la/` is in
+  `web/la/SOURCE.txt`; `scripts/sync-la.sh main` re-copies it from soft-FPGA's main, and
+  `scripts/sync-la.sh --check` reports any drift
 - The saved state of the pages (`state.gz`) contains Linux, OpenSBI and BusyBox (Debian's
   `busybox-static`, GPL-2.0); their origins are listed at the bottom of the page

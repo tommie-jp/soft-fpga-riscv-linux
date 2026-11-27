@@ -1,4 +1,4 @@
-// 元: soft-FPGA (https://github.com/tommie-jp/soft-fpga) の js/sft-la-glue.js (soft-FPGA f59a45c、2026-10-17)。手を入れずに写した
+// 元: soft-FPGA (https://github.com/tommie-jp/soft-fpga) の js/sft-la-glue.js (soft-FPGA 07746c7、2026-11-27)。手を入れずに写した (scripts/sync-la.sh)
 // sft-la-glue.js — Logic Analyzer の組み立てを 1 回で行う
 //   setupLa        : Wasm 直呼び（メインスレッドで動かす example 用）
 //   setupLaWorker  : Wasm を Web Worker で動かす example 用（末尾のコメント参照）
@@ -25,7 +25,7 @@ function _buildLa(opts, ringSize, ringWords, backend) {
   window.__sftLaMounted = true;
 
   var cfg = opts.config;
-  mountLaToolbar(opts.rootId, { canvasWidth: cfg.width });
+  mountLaToolbar(opts.rootId, { canvasWidth: cfg.width, lang: cfg.lang });
 
   var la = new RTLScopeLA(Object.assign({}, cfg, { ringSize: ringSize, ringWords: ringWords }));
   window.la = la;
@@ -128,7 +128,7 @@ function openLaWorker(url, opts) {
   worker.onerror = function (e) {
     console.error('[la-worker] Worker エラー:', e.message, e);
     worker.postMessage({ type: 'setRunning', running: false });
-    opts.onFault('WORKER ERROR — ページを再読み込みしてください');
+    opts.onFault(RTLScopeLA.pickLang() === 'ja' ? 'WORKER ERROR — ページを再読み込みしてください' : 'WORKER ERROR — please reload the page');
   };
 
   worker.onmessage = function (e) {
@@ -200,3 +200,15 @@ function setupLaWorker(opts) {
     }
   };
 }
+
+// ページ内の [data-ja] / [data-ja-placeholder] を、日本語表示 (?lang=jp) のときだけ日本語に差し替える。
+// 既定の英語は index.html にそのまま書いてある。このファイルは <body> の末尾で読むので、DOM は揃っている。
+(function applyPageLang() {
+  'use strict';
+  if (RTLScopeLA.pickLang() !== 'ja') return;
+  var texts = document.querySelectorAll('[data-ja]');
+  var holders = document.querySelectorAll('[data-ja-placeholder]');
+  texts.forEach(function (el) { el.textContent = el.getAttribute('data-ja'); });
+  holders.forEach(function (el) { el.placeholder = el.getAttribute('data-ja-placeholder'); });
+  document.documentElement.lang = 'ja';   // 切り替える文字が無いページでも、日本語の表示なら lang を合わせる
+})();

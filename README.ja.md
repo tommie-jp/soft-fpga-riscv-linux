@@ -53,6 +53,7 @@ web/                     共通: 目次 (index.html) とコアのページ (core
 rootfs/rv64-busybox/     RV64 のコアで共通の BusyBox の木
 cores/<コア>/            コア別: トップの .sv・core.mk・load.cpp・上流 (submodule)
 scripts/deploy-pages.sh  dist/ を gh-pages に置く
+scripts/sync-la.sh       web/la/ を soft-FPGA の js/ から写し直す
 ```
 
 作る物は `build/<コア>/`、`state/`、`dist/` で、git には入れません。
@@ -77,6 +78,7 @@ scripts/deploy-pages.sh  dist/ を gh-pages に置く
   (mmRISC-2 の NOTICE)
 - `tb_mmrisc2.sv` と `LITEX_PERIPH_RX.sv` は mmRISC-2 のファイルから作り、変えた所を頭に書いてあります
 - `web/la/` と `sim/wasm/` の一部は [soft-FPGA](https://github.com/tommie-jp/soft-fpga) から写した物 (MIT、
-  [LICENSES/MIT-soft-fpga.txt](LICENSES/MIT-soft-fpga.txt))
+  [LICENSES/MIT-soft-fpga.txt](LICENSES/MIT-soft-fpga.txt))。`web/la/` の版は `web/la/SOURCE.txt` にあり、
+  `scripts/sync-la.sh main` で soft-FPGA の main に写し直し、`scripts/sync-la.sh --check` で食い違いを確かめます
 - ページの保存した状態 (`state.gz`) には Linux・OpenSBI・BusyBox (Debian の `busybox-static`、GPL-2.0) が
   入ります。出どころはページの下に載せてあります
